@@ -6,6 +6,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: ["main"]
+  # Daily, to pick up a Parousia release's Flatpak repository.
+  schedule:
+    - cron: "23 5 * * *"
   workflow_dispatch:
 
 permissions:
@@ -40,6 +43,19 @@ jobs:
 
       - name: Build
         run: bun run astro build --site "${{ steps.pages.outputs.origin }}" --base "${{ steps.pages.outputs.base_path }}"
+
+      # Serves the latest Parousia release's signed Flatpak repository at /flatpak/.
+      - name: Add the Flatpak repository
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          assets=$(gh release view --repo Abadima/RPC --json assets --jq '.assets[].name')
+          if printf '%s\n' "$assets" | grep -qx parousia-flatpak-repo.tar; then
+            mkdir -p dist/flatpak
+            gh release download --repo Abadima/RPC --pattern parousia-flatpak-repo.tar --output parousia-flatpak-repo.tar
+            tar -x --no-same-owner -C dist/flatpak -f parousia-flatpak-repo.tar
+          fi
 
       - name: Upload
         uses: actions/upload-pages-artifact@v5
