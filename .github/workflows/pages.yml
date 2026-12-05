@@ -6,6 +6,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: ["main"]
+  # A Parousia release doesn't touch this repository, so a deploy a day picks up
+  # the Flatpak repository it carries (run it by hand to get one sooner).
+  schedule:
+    - cron: "23 5 * * *"
   workflow_dispatch:
 
 permissions:
@@ -40,6 +44,23 @@ jobs:
 
       - name: Build
         run: bun run astro build --site "${{ steps.pages.outputs.origin }}" --base "${{ steps.pages.outputs.base_path }}"
+
+      # The signed repository Flatpak installs of Parousia Desktop update from,
+      # served at /flatpak/. The latest Parousia release carries it as one file,
+      # so it is put in dist/ here rather than kept in git. A release without
+      # one yet adds nothing; any other failure stops the deploy, so a bad run
+      # can't replace the site with one that has no repository.
+      - name: Add the Flatpak repository
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          assets=$(gh release view --repo Abadima/RPC --json assets --jq '.assets[].name')
+          if printf '%s\n' "$assets" | grep -qx parousia-flatpak-repo.tar; then
+            mkdir -p dist/flatpak
+            gh release download --repo Abadima/RPC --pattern parousia-flatpak-repo.tar --output parousia-flatpak-repo.tar
+            tar -x --no-same-owner -C dist/flatpak -f parousia-flatpak-repo.tar
+          fi
 
       - name: Upload
         uses: actions/upload-pages-artifact@v5
