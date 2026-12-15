@@ -24,6 +24,7 @@
   --linen: #fbf9f8;
   --almond: #e5ddd9;
   --sage: #6b7b6e;
+  --sage-soft: #a9b9ac;
 
   --accent: var(--cocoa);
   --accent-hover: #9d766f;
@@ -554,5 +555,141 @@ th {
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 1.25rem;
+  }
+}
+
+/* Languages: names drifting at three depths, lit like a clearing at dawn */
+
+.languages-note {
+  margin: -0.6rem 0 1.5rem;
+  max-width: 44rem;
+  color: var(--text-muted);
+}
+
+.scene {
+  --edge: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  position: relative;
+  display: grid;
+  gap: clamp(1.1rem, 3.5vw, 2rem);
+  padding-block: clamp(2.25rem, 7vw, 4rem);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(90% 110% at 50% 125%, rgb(107 123 110 / 52%), transparent 64%),
+    radial-gradient(55% 85% at 88% -25%, rgb(144 104 97 / 42%), transparent 72%), var(--field);
+  box-shadow: inset 0 0 5rem rgb(0 0 0 / 40%);
+}
+
+.drift {
+  display: flex;
+  overflow: hidden;
+  -webkit-mask-image: var(--edge);
+  mask-image: var(--edge);
+  font-size: var(--size);
+}
+
+.drift[data-depth="near"] {
+  --size: clamp(1.7rem, 5vw, 2.9rem);
+}
+
+.drift[data-depth="mid"] {
+  --size: clamp(1.3rem, 3.6vw, 2.1rem);
+  opacity: 0.8;
+}
+
+.drift[data-depth="far"] {
+  --size: clamp(1.05rem, 2.8vw, 1.6rem);
+  opacity: 0.6;
+}
+
+/* Two identical tracks, each sliding by its own width, so the loop has no seam. */
+.drift-track {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: space-around;
+  gap: 1.6em;
+  min-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: drift var(--seconds) linear infinite;
+}
+
+.drift[data-reverse] .drift-track {
+  animation-direction: reverse;
+}
+
+.drift-track li {
+  flex: none;
+  color: var(--almond);
+  line-height: 1.35;
+  white-space: nowrap;
+  animation: breathe 12s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -1.9s);
+}
+
+.drift-track li:nth-child(3n + 2) {
+  color: var(--sage-soft);
+}
+
+.scene:hover .drift-track {
+  animation-play-state: paused;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes scene-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem) scale(0.985);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scene {
+      animation: scene-in linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 70%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift {
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-inline: 1.25rem;
+  }
+
+  .drift-track,
+  .drift-track li {
+    animation: none;
+  }
+
+  .drift-track {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35em 1.6em;
+    min-width: 0;
+  }
+
+  .drift-track[aria-hidden="true"] {
+    display: none;
   }
 }

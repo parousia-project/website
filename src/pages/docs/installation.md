@@ -26,7 +26,19 @@ The stores keep the extension up to date. If a store is not an option, [install 
 2. On Linux, make it executable with `chmod +x parousia-desktop-linux-x86_64` (or the `aarch64` file) and run it. On Windows, double-click the `.exe`.
 3. It runs in the background with a tray icon where your system shows one (Linux desktops with StatusNotifier support, and Windows). `--headless` starts it without.
 
-Only one copy runs per user. Starting it again shows a notification that it is already running, then exits. If another program holds port 57179, Desktop exits and says so. Starting Desktop at login is not built in yet, so add it to your system's startup list if you want that.
+Only one copy runs per user. Starting it again shows a notification that it is already running, then exits. If another program holds port 57179, Desktop exits and says so. To start Desktop when you log in, turn on Start at login in the tray menu (Windows and Linux).
+
+### Linux: app menu, login, and Flatpak
+
+`Parousia-Desktop --install` adds Desktop to your app menu with its icon. `--install --autostart` also starts it at login, and `--uninstall` removes both.
+
+Each release also has a Flatpak. It runs Desktop in a sandbox and updates from Parousia's own repository, not Flathub:
+
+```sh
+flatpak install --user https://parousia.abadima.dev/flatpak/dev.abadima.Parousia.flatpakref
+```
+
+`flatpak update` brings each new release. A release's `.flatpak` file works too: `flatpak install --user <file>`. The Flatpak has its own menu entry, so it does not need `--install`.
 
 ## Allow the extension in Desktop
 

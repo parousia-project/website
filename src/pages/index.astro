@@ -1,7 +1,16 @@
 ---
 import { BASE } from "../base";
 import Page from "../layouts/Page.astro";
+import { LANGUAGES, LANGUAGE_ROWS } from "../languages";
 import { ACTIVITIES_REPO, CHROME_STORE_URL, FIREFOX_ADDON_URL } from "../site";
+
+// Near names move fastest and brightest, far ones slowest and dimmest.
+const depths = [
+  { depth: "near", seconds: 70, reverse: false },
+  { depth: "mid", seconds: 105, reverse: true },
+  { depth: "far", seconds: 150, reverse: false },
+] as const;
+const scene = LANGUAGE_ROWS.map((names, row) => ({ names, ...depths[row]! }));
 
 const example = `import type { Activity, NativeActivity, Page } from "parousia";
 
@@ -20,7 +29,7 @@ const activity: NativeActivity = { detect };
 export default activity;`;
 
 const description =
-  "Parousia shows what you are doing in your browser on Discord: an open-source PreMiD alternative with 1,450+ Activities, no server, and no account.";
+  "Parousia shows what you are doing in your browser on Discord: an open-source PreMiD alternative with 1,465+ Activities, no server, and no account.";
 
 // Same origin logic as the layout: the Pages workflow passes GitHub's origin as
 // --site, which can carry an http scheme.
@@ -129,7 +138,7 @@ const schema = {
       <div class="card">
         <h3>Activities</h3>
         <p>
-          1,450+ of them: nearly all of PreMiD's, plus Parousia's own. Anyone can add one with a
+          1,465+ of them: nearly all of PreMiD's, plus Parousia's own. Anyone can add one with a
           pull request.
         </p>
       </div>
@@ -140,6 +149,30 @@ const schema = {
           allow it, and Desktop refuses extensions it does not recognize.
         </p>
       </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="languages">
+    <h2 id="languages">{LANGUAGES.length} languages</h2>
+    <p class="languages-note">
+      The popup and dashboard follow your browser's language. Change it in Settings.
+    </p>
+    <div class="scene">
+      {
+        scene.map((row) => (
+          <div class="drift" data-depth={row.depth} data-reverse={row.reverse ? "" : undefined} style={`--seconds:${row.seconds}s`}>
+            {[false, true].map((copy) => (
+              <ul class="drift-track" aria-hidden={copy ? "true" : undefined}>
+                {row.names.map((language, i) => (
+                  <li lang={language.code} dir={language.rtl ? "rtl" : undefined} style={`--i:${i}`}>
+                    {language.name}
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        ))
+      }
     </div>
   </section>
 

@@ -18,7 +18,7 @@ Open the popup and expand it to the dashboard. It has four tabs: Overview, Activ
 
 | Page        | What it covers                                                                                                          |
 | ----------- | ----------------------------------------------------------------------------------------------------------------------- |
-| General     | Language, and Parousia Desktop, including Allow userscripts                                                             |
+| General     | Language (24, or Automatic to follow your browser), and Parousia Desktop, including Allow userscripts                   |
 | Privacy     | What is shared, what Activities may read from pages (what is playing, thumbnails, creator icons), and incognito windows |
 | Site access | Every site you have granted, each removable, and Access your data for all websites, which is off by default             |
 | Platforms   | Which platforms Activities are shown on. Discord today; Fluxer and Stoat are planned                                    |
@@ -39,6 +39,8 @@ These commands talk to the running Desktop over its local socket, so on Linux fo
 | `Parousia-Desktop debug on\|off`           | Turns debug logging and event history on for this run only                         |
 
 Started with no command, it runs Desktop; `--headless` runs it without a tray icon and `--debug` starts with debug logging on.
+
+On Linux, `Parousia-Desktop --install` adds Desktop to your app menu with its icon, `--install --autostart` also starts it at login, and `--uninstall` removes both. They write only plain files in your own data and config folders. The Flatpak does not need them.
 
 ### Config file
 

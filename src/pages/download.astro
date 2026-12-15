@@ -7,6 +7,7 @@ import {
   DESKTOP_BUILDS,
   EXTENSIONS,
   FIREFOX_ADDON_URL,
+  FLATPAK_REF,
   RELEASES,
   REPO_SLUG,
   USERSCRIPT,
@@ -62,6 +63,10 @@ const install = `${BASE}docs/installation/`;
         distribution; make the file executable first (<code>chmod +x</code>). There is no macOS
         build yet. Desktop also needs the Discord desktop app running on the same computer.
       </p>
+      <p>
+        On Linux you can also use the Flatpak, which updates itself. It is not on Flathub.
+      </p>
+      <pre><code>flatpak install --user {FLATPAK_REF}</code></pre>
       <p>
         Then open the extension's popup. Firefox installs need one extra step, allowing the
         extension in Desktop, which <a href={`${install}#allow-the-extension-in-desktop`}>Installation</a> shows.

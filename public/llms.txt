@@ -1,6 +1,6 @@
 # Parousia
 
-> Parousia is a free, open-source Rich Presence platform: a browser extension and a small desktop app that show what you are doing in your browser on Discord. It runs PreMiD's Activities unchanged on its own implementation of PreMiD's `Presence` API, plus its own native Activities (1,450 supported in total as of Parousia 1.2.0: about 1,435 of PreMiD's and 25 of Parousia's own, with sites covered by both sources counted once). It has no server, no account, and no analytics; everything runs on your computer and talks to Discord over its official local RPC interface.
+> Parousia is a free, open-source Rich Presence platform: a browser extension and a small desktop app that show what you are doing in your browser on Discord. It runs PreMiD's Activities unchanged on its own implementation of PreMiD's `Presence` API, plus its own native Activities (1,465 supported in total as of Parousia 1.3.0: nearly all of PreMiD's and 25 of Parousia's own, with sites covered by both sources counted once). It has no server, no account, and no analytics; everything runs on your computer and talks to Discord over its official local RPC interface.
 
 Parousia is a "PreMiD alternative" in the sense that it does the same job with the same Activities, while being fully open source, local-only, and lighter. Details and comparisons: https://parousia.abadima.dev/compare/
 
@@ -9,11 +9,13 @@ Parousia is a "PreMiD alternative" in the sense that it does the same job with t
 - [Overview of the four parts](https://parousia.abadima.dev/docs/): the browser extension (or userscript), Parousia Desktop, a platform adapter, and Activities.
 - Parousia Desktop is one static program of about a megabyte, written in Rust, for Windows and Linux (x86_64 and ARM64). A macOS build does not exist yet; macOS is planned.
 - The extension runs in Chrome, Edge, and other Chromium browsers, in Firefox, and as a userscript (Violentmonkey, Tampermonkey, ScriptCat).
+- The popup and dashboard come in 24 languages, including Arabic and Persian laid out right to left. Automatic, the default, follows the browser's language.
 - Discord is the first supported platform; Fluxer and Stoat are planned, each as one more Desktop adapter.
 
 ## Installing
 
 - [Install page](https://parousia.abadima.dev/download/) — store listings, Desktop builds, manual installs, checksums.
+- On Linux, Parousia Desktop is also a Flatpak that updates from Parousia's own repository, not Flathub: `flatpak install --user https://parousia.abadima.dev/flatpak/dev.abadima.Parousia.flatpakref`.
 - [Chrome Web Store listing](https://chromewebstore.google.com/detail/parousia/achhedhokopfgfnigkfchklhbebbhebd)
 - [Firefox Add-ons listing](https://addons.mozilla.org/en-US/firefox/addon/parousia/)
 - [Installation guide](https://parousia.abadima.dev/docs/installation/) — first run, including the one-time Firefox allow step.
@@ -21,8 +23,8 @@ Parousia is a "PreMiD alternative" in the sense that it does the same job with t
 ## Activities and PreMiD compatibility
 
 - Activities teach Parousia to recognize a site and describe what you are doing there. [How Activities work](https://parousia.abadima.dev/docs/activities/)
-- PreMiD's Activities run unchanged on Parousia's own implementation of PreMiD's `Presence` API. PreMiD's [Activities repository](https://github.com/PreMiD/Activities) lists 1,451 Activities (counted November 2026); Parousia 1.2.0 builds in about 1,435 of them. The rest are left out: those needing their own npm packages, those targeting PreMiD's Activity API version 2, those on PreMiD's DMCA list, those naming no Discord Application, and those whose scripts build markup from page text.
-- Parousia's own [native Activities repository](https://github.com/parousia-project/activities) adds its own Activities (25 as of 1.2.0) in a sandboxed TypeScript format: a native Activity only sees a page's URL and title (plus declared media data on sites you grant), cannot run in the page, and makes no requests.
+- PreMiD's Activities run unchanged on Parousia's own implementation of PreMiD's `Presence` API. PreMiD's [Activities repository](https://github.com/PreMiD/Activities) lists 1,468 Activities (counted December 2026). Parousia 1.3.0 has 1,465 Activities in total, native ones included. It leaves out PreMiD's Activities that need their own npm packages, target PreMiD's Activity API version 2, are on PreMiD's DMCA list, name no Discord Application, or build markup from page text.
+- Parousia's own [native Activities repository](https://github.com/parousia-project/activities) adds its own Activities (25 as of 1.3.0) in a sandboxed TypeScript format: a native Activity only sees a page's URL and title (plus declared media data on sites you grant), cannot run in the page, and makes no requests.
 - Anyone can write an Activity with a pull request; [the contributing guide](https://github.com/parousia-project/activities/blob/main/.github/CONTRIBUTING.md) is the full reference.
 - Where Parousia and PreMiD both cover a site, it is listed once; you can pick which runs per site.
 

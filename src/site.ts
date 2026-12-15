@@ -64,3 +64,6 @@ export const USERSCRIPT: Package = {
   label: "Userscript (Violentmonkey, Tampermonkey, ScriptCat)",
   file: "parousia.user.js",
 };
+
+/** Desktop's Flatpak, from the signed repository this site serves at /flatpak/ (not on Flathub). */
+export const FLATPAK_REF = "https://parousia.abadima.dev/flatpak/dev.abadima.Parousia.flatpakref";
