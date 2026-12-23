@@ -71,8 +71,8 @@ const schema = {
     <p class="lead">
       Parousia shows what you are doing in your browser on Discord. An extension reads the tab, a
       small desktop app passes it to Discord, and there is no server, account, or analytics in
-      between. It runs almost all of PreMiD's Activities unchanged, and anyone can write new ones
-      in TypeScript.
+      between. It runs almost all of PreMiD's Activities unchanged, and anyone can write new ones in
+      TypeScript.
     </p>
     <div class="actions">
       <a class="button primary" href={CHROME_STORE_URL}>Chrome Web Store</a>
@@ -99,8 +99,8 @@ const schema = {
       <div class="card">
         <h3>2. Run Parousia Desktop</h3>
         <p>
-          <a href={`${BASE}download/#desktop`}>Download one file</a> for Windows or Linux and open it.
-          Discord's desktop app has to be running on the same computer.
+          <a href={`${BASE}download/#desktop`}>Download one file</a> for Windows or Linux and open
+          it. Discord's desktop app has to be running on the same computer.
         </p>
       </div>
       <div class="card">
@@ -158,21 +158,24 @@ const schema = {
       The popup and dashboard follow your browser's language. Change it in Settings.
     </p>
     <div class="scene">
-      {
-        scene.map((row) => (
-          <div class="drift" data-depth={row.depth} data-reverse={row.reverse ? "" : undefined} style={`--seconds:${row.seconds}s`}>
-            {[false, true].map((copy) => (
-              <ul class="drift-track" aria-hidden={copy ? "true" : undefined}>
-                {row.names.map((language, i) => (
-                  <li lang={language.code} dir={language.rtl ? "rtl" : undefined} style={`--i:${i}`}>
-                    {language.name}
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        ))
-      }
+      {scene.map((row) => (
+        <div
+          class="drift"
+          data-depth={row.depth}
+          data-reverse={row.reverse ? "" : undefined}
+          style={`--seconds:${row.seconds}s`}
+        >
+          {[false, true].map((copy) => (
+            <ul class="drift-track" aria-hidden={copy ? "true" : undefined}>
+              {row.names.map((language, i) => (
+                <li lang={language.code} dir={language.rtl ? "rtl" : undefined} style={`--i:${i}`}>
+                  {language.name}
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      ))}
     </div>
   </section>
 

@@ -85,8 +85,8 @@ const schema = {
           <div class="compare-row">
             <dt>Runs on</dt>
             <dd>
-              <a href={CHROME_STORE_URL}>Chromium</a>,
-              <a href={FIREFOX_ADDON_URL}>Firefox</a>, userscript; Windows and Linux
+              <a href={CHROME_STORE_URL}>Chromium</a>, <a href={FIREFOX_ADDON_URL}>Firefox</a>,
+              userscript; Windows and Linux
             </dd>
           </div>
           <div class="compare-row">
@@ -194,7 +194,8 @@ const schema = {
             <dt>What leaves your computer</dt>
             <dd>
               Activity stays local; optional account sync and statistics (<a
-                href="https://github.com/nowly-presence/nowly">their README</a
+                href="https://github.com/nowly-presence/nowly"
+                >their README</a
               >)
             </dd>
           </div>
@@ -226,16 +227,16 @@ const schema = {
       </p>
       <p>
         The extension talks to Parousia Desktop over loopback, and Desktop talks to Discord's local
-        socket. There is no Parousia server and no account. PreMiD's FAQ says it collects
-        anonymized analytics; Parousia collects nothing. Page access is granted per Activity, one
-        site at a time, and Desktop refuses extensions it does not recognize.
+        socket. There is no Parousia server and no account. PreMiD's FAQ says it collects anonymized
+        analytics; Parousia collects nothing. Page access is granted per Activity, one site at a
+        time, and Desktop refuses extensions it does not recognize.
       </p>
       <p>
         Every build type-checks each Activity, validates its metadata, and runs its tests. Scripts
         that build markup from page text and services on PreMiD's DMCA list stay out. Release files
-        carry SHA256SUMS checksums and provenance attestations, verifiable with <code>gh attestation
-        verify</code>. Desktop is a single static Rust binary of about a megabyte, built for Windows
-        and Linux on x86_64 and ARM64.
+        carry SHA256SUMS checksums and provenance attestations, verifiable with
+        <code>gh attestation verify</code>. Desktop is a single static Rust binary of about a
+        megabyte, built for Windows and Linux on x86_64 and ARM64.
       </p>
       <p>
         PreMiD is the older project: it has existed since 2018, and 319,000 people use its Chrome
@@ -249,7 +250,12 @@ const schema = {
   <section class="wrap section" aria-labelledby="faq">
     <div class="prose">
       <h2 id="faq">FAQ</h2>
-      {faq.map((item) => <Fragment><h3>{item.q}</h3><p>{item.a}</p></Fragment>)}
+      {faq.map((item) => (
+        <Fragment
+          ><h3>{item.q}</h3>
+          <p>{item.a}</p></Fragment
+        >
+      ))}
       <p>
         Counts drift as repositories grow, so if something here is out of date,
         <a href={`${WEBSITE_REPO}/issues`}>open an issue</a>.

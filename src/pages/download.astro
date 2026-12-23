@@ -45,16 +45,19 @@ const install = `${BASE}docs/installation/`;
       <DownloadPicker client:load builds={builds} />
       <div class="table-wrap">
         <table>
-          <thead><tr><th>System</th><th>File</th></tr></thead>
+          <thead>
+            <tr>
+              <th>System</th>
+              <th>File</th>
+            </tr>
+          </thead>
           <tbody>
-            {
-              builds.map((build) => (
-                <tr>
-                  <td>{build.label}</td>
-                  <td><a href={build.url}>{build.file}</a></td>
-                </tr>
-              ))
-            }
+            {builds.map((build) => (
+              <tr>
+                <td>{build.label}</td>
+                <td><a href={build.url}>{build.file}</a></td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
@@ -63,33 +66,36 @@ const install = `${BASE}docs/installation/`;
         distribution; make the file executable first (<code>chmod +x</code>). There is no macOS
         build yet. Desktop also needs the Discord desktop app running on the same computer.
       </p>
-      <p>
-        On Linux you can also use the Flatpak, which updates itself. It is not on Flathub.
-      </p>
+      <p>On Linux you can also use the Flatpak, which updates itself. It is not on Flathub.</p>
       <pre><code>flatpak install --user {FLATPAK_REF}</code></pre>
       <p>
         Then open the extension's popup. Firefox installs need one extra step, allowing the
-        extension in Desktop, which <a href={`${install}#allow-the-extension-in-desktop`}>Installation</a> shows.
+        extension in Desktop, which
+        <a href={`${install}#allow-the-extension-in-desktop`}>Installation</a> shows.
       </p>
 
       <h2 id="by-hand">Install by hand</h2>
       <p>
-        For when a store is not an option. These come from the newest <a href={RELEASES}>release</a>.
+        For when a store is not an option. These come from the newest
+        <a href={RELEASES}>release</a>.
       </p>
 
       <h3>Extension zips</h3>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Browser</th><th>File</th></tr></thead>
+          <thead>
+            <tr>
+              <th>Browser</th>
+              <th>File</th>
+            </tr>
+          </thead>
           <tbody>
-            {
-              EXTENSIONS.map((extension) => (
-                <tr>
-                  <td>{extension.label}</td>
-                  <td><a href={downloadUrl(extension.file)}>{extension.file}</a></td>
-                </tr>
-              ))
-            }
+            {EXTENSIONS.map((extension) => (
+              <tr>
+                <td>{extension.label}</td>
+                <td><a href={downloadUrl(extension.file)}>{extension.file}</a></td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
@@ -101,10 +107,9 @@ const install = `${BASE}docs/installation/`;
 
       <h3>Userscript</h3>
       <p>
-        For a script manager you already use (Violentmonkey, Tampermonkey, or ScriptCat): <a
-          href={downloadUrl(USERSCRIPT.file)}>{USERSCRIPT.file}</a
-        >. Desktop accepts a userscript only after you turn on <em>Allow userscripts</em>, because
-        that lets any web page reach it.
+        For a script manager you already use (Violentmonkey, Tampermonkey, or ScriptCat):
+        <a href={downloadUrl(USERSCRIPT.file)}>{USERSCRIPT.file}</a>. Desktop accepts a userscript
+        only after you turn on <em>Allow userscripts</em>, because that lets any web page reach it.
       </p>
 
       <h2 id="verify">Check what you downloaded</h2>
